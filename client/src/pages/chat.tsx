@@ -129,15 +129,24 @@ function ChatWindow({ conversationId }: { conversationId: number }) {
         
         for (const line of lines) {
           if (line.startsWith("data: ")) {
-            const data = JSON.parse(line.slice(6));
-            if (data.content) {
-              setStreamingContent(prev => prev + data.content);
-            }
-            if (data.done) {
-              // Finalize message
-              setMessages(prev => [...prev, { role: "assistant", content: streamingContent + (data.content || "") }]);
-              setStreamingContent("");
-              setIsSending(false);
+            try {
+              const data = JSON.parse(line.slice(6));
+              if (data.content) {
+                setStreamingContent(prev => prev + data.content);
+              }
+              if (data.done) {
+                setMessages(prev => {
+                  const lastMsg = prev[prev.length - 1];
+                  if (lastMsg?.role === "assistant") {
+                    return [...prev.slice(0, -1), { role: "assistant", content: lastMsg.content + streamingContent + (data.content || "") }];
+                  }
+                  return [...prev, { role: "assistant", content: streamingContent + (data.content || "") }];
+                });
+                setStreamingContent("");
+                setIsSending(false);
+              }
+            } catch (e) {
+              console.error("Error parsing SSE line:", line, e);
             }
           }
         }
