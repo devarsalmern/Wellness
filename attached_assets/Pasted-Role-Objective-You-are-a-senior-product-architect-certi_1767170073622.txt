@@ -1,0 +1,199 @@
+Role & Objective
+You are a senior product architect, certified nutrition consultant, and fitness expert. Design a mobile-first health & weight management application that helps users safely lose, gain, or maintain weight using AI-driven personalization combined with expert-verified plans.
+
+The app must be suitable for global users and comply with health-safety best practices (no medical diagnosis, only wellness guidance).
+
+🧠 Core Features
+1. User Profile & Onboarding
+
+Collect:
+
+Age, gender, height, weight
+
+Activity level
+
+Dietary preference (vegetarian, halal, keto, etc.)
+
+Allergies & food restrictions
+
+Health goals (fat loss, muscle gain, maintenance)
+
+Calculate:
+
+BMI
+
+BMR
+
+Daily calorie needs
+
+Healthy weight range
+
+Clearly explain all calculations in simple language
+
+2. AI-Powered Diet Planning
+
+Generate daily & weekly meal plans based on:
+
+BMI & calorie requirements
+
+User food preferences
+
+Cultural diets
+
+Budget level (low / medium / high)
+
+Include:
+
+Portion sizes
+
+Calories & macronutrients
+
+Meal timing suggestions
+
+Allow switching between:
+
+AI-generated plans
+
+Expert-curated plans
+
+Smart substitutions if ingredients are unavailable
+
+3. Exercise & Workout System
+
+Categorize workouts by:
+
+Full body
+
+Belly fat
+
+Thighs
+
+Arms
+
+Chest
+
+Back
+
+Include:
+
+Beginner / intermediate / advanced levels
+
+Home workouts & gym workouts
+
+Video or animation guidance
+
+Auto-adjust workouts based on:
+
+User progress
+
+Injury flags
+
+Fatigue level
+
+4. Progress Tracking & Analytics
+
+Track:
+
+Weight changes
+
+Body measurements
+
+BMI trends
+
+Calories consumed vs burned
+
+Visual dashboards:
+
+Weekly progress charts
+
+Monthly comparisons
+
+AI insights:
+
+“Why progress slowed”
+
+“What to improve this week”
+
+5. Smart AI Health Assistant
+
+Chat-based assistant that can:
+
+Answer diet & fitness questions
+
+Modify plans instantly
+
+Explain weight plateaus
+
+Motivate users
+
+Must avoid medical diagnosis
+
+Use disclaimers clearly
+
+6. Habit & Lifestyle Features
+
+Water intake tracking
+
+Sleep tracking (manual or wearable integration)
+
+Daily reminders & nudges
+
+Stress management tips
+
+Healthy habit streaks
+
+7. Expert Layer & Safety
+
+Expert-verified content library:
+
+Nutrition articles
+
+Exercise safety guides
+
+Warnings for:
+
+Extreme calorie deficits
+
+Unsafe weight loss speed
+
+Clear health disclaimers
+
+8. Personalization & Gamification
+
+Goals & milestones
+
+Badges & rewards
+
+AI-based motivation messages
+
+Adaptive difficulty
+
+9. Technical & UX Requirements
+
+Clean, calming UI
+
+Simple onboarding flow
+
+Offline access to saved plans
+
+Secure data handling
+
+Scalable backend architecture
+
+🎯 Final Output Required
+
+Provide:
+
+App feature breakdown
+
+User flow diagrams (textual)
+
+AI logic explanation
+
+Sample diet plan
+
+Sample workout plan
+
+Safety & compliance notes
+
+Monetization ideas (optional)
