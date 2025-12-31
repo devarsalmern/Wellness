@@ -1,38 +1,131 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { db } from "./db";
+import { 
+  userProfiles, mealPlans, workouts, progressLogs, dailyLogs,
+  type UserProfile, type InsertUserProfile,
+  type MealPlan, type InsertMealPlan,
+  type Workout, type InsertWorkout,
+  type ProgressLog, type InsertProgressLog,
+  type DailyLog, type InsertDailyLog
+} from "@shared/schema";
+import { eq, and, desc, gte, lt } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  // Profile
+  getProfile(userId: string): Promise<UserProfile | undefined>;
+  createProfile(profile: InsertUserProfile): Promise<UserProfile>;
+  updateProfile(userId: string, profile: Partial<InsertUserProfile>): Promise<UserProfile>;
+
+  // Meal Plans
+  getMealPlans(userId: string): Promise<MealPlan[]>;
+  createMealPlan(plan: InsertMealPlan): Promise<MealPlan>;
+
+  // Workouts
+  getWorkouts(userId: string): Promise<Workout[]>;
+  createWorkout(workout: InsertWorkout): Promise<Workout>;
+  completeWorkout(id: number): Promise<Workout | undefined>;
+
+  // Progress
+  getProgressLogs(userId: string): Promise<ProgressLog[]>;
+  logProgress(log: InsertProgressLog): Promise<ProgressLog>;
+
+  // Daily Logs
+  getDailyLog(userId: string, date: Date): Promise<DailyLog | undefined>;
+  upsertDailyLog(userId: string, log: Partial<InsertDailyLog>): Promise<DailyLog>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
+export class DatabaseStorage implements IStorage {
+  async getProfile(userId: string): Promise<UserProfile | undefined> {
+    const [profile] = await db.select().from(userProfiles).where(eq(userProfiles.userId, userId));
+    return profile;
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async createProfile(profile: InsertUserProfile): Promise<UserProfile> {
+    const [newProfile] = await db.insert(userProfiles).values(profile).returning();
+    return newProfile;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async updateProfile(userId: string, updates: Partial<InsertUserProfile>): Promise<UserProfile> {
+    const [updated] = await db.update(userProfiles)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(userProfiles.userId, userId))
+      .returning();
+    return updated;
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async getMealPlans(userId: string): Promise<MealPlan[]> {
+    return await db.select().from(mealPlans)
+      .where(eq(mealPlans.userId, userId))
+      .orderBy(desc(mealPlans.dayOfWeek));
+  }
+
+  async createMealPlan(plan: InsertMealPlan): Promise<MealPlan> {
+    const [newPlan] = await db.insert(mealPlans).values(plan).returning();
+    return newPlan;
+  }
+
+  async getWorkouts(userId: string): Promise<Workout[]> {
+    return await db.select().from(workouts)
+      .where(eq(workouts.userId, userId))
+      .orderBy(desc(workouts.scheduledDate));
+  }
+
+  async createWorkout(workout: InsertWorkout): Promise<Workout> {
+    const [newWorkout] = await db.insert(workouts).values(workout).returning();
+    return newWorkout;
+  }
+
+  async completeWorkout(id: number): Promise<Workout | undefined> {
+    const [updated] = await db.update(workouts)
+      .set({ isCompleted: true })
+      .where(eq(workouts.id, id))
+      .returning();
+    return updated;
+  }
+
+  async getProgressLogs(userId: string): Promise<ProgressLog[]> {
+    return await db.select().from(progressLogs)
+      .where(eq(progressLogs.userId, userId))
+      .orderBy(desc(progressLogs.date));
+  }
+
+  async logProgress(log: InsertProgressLog): Promise<ProgressLog> {
+    const [newLog] = await db.insert(progressLogs).values(log).returning();
+    return newLog;
+  }
+
+  async getDailyLog(userId: string, date: Date): Promise<DailyLog | undefined> {
+    // Simple date match (ignoring time for simplicity in this example)
+    const startOfDay = new Date(date);
+    startOfDay.setHours(0, 0, 0, 0);
+    const endOfDay = new Date(date);
+    endOfDay.setHours(23, 59, 59, 999);
+
+    const [log] = await db.select().from(dailyLogs)
+      .where(and(
+        eq(dailyLogs.userId, userId),
+        gte(dailyLogs.date, startOfDay),
+        lt(dailyLogs.date, endOfDay)
+      ));
+    return log;
+  }
+
+  async upsertDailyLog(userId: string, log: Partial<InsertDailyLog>): Promise<DailyLog> {
+    const today = new Date();
+    const existing = await this.getDailyLog(userId, today);
+
+    if (existing) {
+      const [updated] = await db.update(dailyLogs)
+        .set(log)
+        .where(eq(dailyLogs.id, existing.id))
+        .returning();
+      return updated;
+    } else {
+      const [newLog] = await db.insert(dailyLogs)
+        .values({ ...log, userId, date: today } as InsertDailyLog)
+        .returning();
+      return newLog;
+    }
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

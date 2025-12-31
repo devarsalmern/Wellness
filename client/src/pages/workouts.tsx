@@ -1,0 +1,101 @@
+import { useWorkouts, useCompleteWorkout } from "@/hooks/use-health-data";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Loader2, PlayCircle, CheckCircle2, Trophy, Clock, Zap } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export default function WorkoutsPage() {
+  const { data: workouts, isLoading } = useWorkouts();
+  const { mutate: completeWorkout, isPending } = useCompleteWorkout();
+
+  if (isLoading) {
+    return <div className="flex items-center justify-center h-64"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>;
+  }
+
+  const difficultyColor = (diff: string) => {
+    switch(diff.toLowerCase()) {
+      case 'beginner': return 'bg-green-100 text-green-700';
+      case 'intermediate': return 'bg-yellow-100 text-yellow-700';
+      case 'advanced': return 'bg-red-100 text-red-700';
+      default: return 'bg-gray-100 text-gray-700';
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <header className="mb-8">
+        <h1 className="text-3xl font-display font-bold">Workouts</h1>
+        <p className="text-muted-foreground">Train smarter with personalized routines.</p>
+      </header>
+
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {workouts?.map((workout) => (
+          <Card key={workout.id} className={cn(
+            "group relative overflow-hidden transition-all duration-300 hover:shadow-xl border-none shadow-md",
+            workout.isCompleted && "opacity-75 bg-gray-50"
+          )}>
+            {workout.isCompleted && (
+              <div className="absolute top-4 right-4 z-10 bg-green-500 text-white p-1 rounded-full">
+                <CheckCircle2 className="w-6 h-6" />
+              </div>
+            )}
+            
+            <div className="h-40 bg-gradient-to-br from-gray-800 to-gray-900 relative p-6 flex flex-col justify-end text-white">
+               {/* Decorative background circle */}
+               <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-10 -mt-10" />
+               
+               <Badge className={cn("absolute top-4 left-4 border-none", difficultyColor(workout.difficulty))}>
+                 {workout.difficulty}
+               </Badge>
+
+               <h3 className="text-xl font-bold relative z-10">{workout.title}</h3>
+               <div className="flex items-center gap-4 mt-2 text-white/80 text-sm">
+                 <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {workout.duration} min</span>
+                 <span className="flex items-center gap-1"><Zap className="w-3 h-3" /> {workout.focusArea.replace('_', ' ')}</span>
+               </div>
+            </div>
+
+            <CardContent className="pt-6">
+              <ul className="space-y-3">
+                {(workout.exercises as any[]).slice(0, 3).map((ex, idx) => (
+                  <li key={idx} className="flex justify-between items-center text-sm border-b pb-2 last:border-0">
+                    <span className="font-medium text-foreground/80">{ex.name}</span>
+                    <span className="text-muted-foreground bg-gray-100 px-2 py-0.5 rounded text-xs">{ex.reps} reps</span>
+                  </li>
+                ))}
+                {(workout.exercises as any[]).length > 3 && (
+                  <li className="text-xs text-center text-muted-foreground pt-1">
+                    + {(workout.exercises as any[]).length - 3} more exercises
+                  </li>
+                )}
+              </ul>
+            </CardContent>
+
+            <CardFooter>
+              <Button 
+                onClick={() => completeWorkout(workout.id)}
+                disabled={workout.isCompleted || isPending}
+                className={cn(
+                  "w-full rounded-xl h-11",
+                  workout.isCompleted ? "bg-gray-200 text-gray-500 cursor-not-allowed" : "bg-primary hover:bg-primary/90"
+                )}
+              >
+                {workout.isCompleted ? "Completed" : "Start Workout"}
+                {!workout.isCompleted && <PlayCircle className="w-4 h-4 ml-2" />}
+              </Button>
+            </CardFooter>
+          </Card>
+        ))}
+
+        {/* Create Custom Workout Button Placeholder */}
+        <button className="h-full min-h-[300px] border-2 border-dashed border-gray-200 rounded-2xl flex flex-col items-center justify-center text-muted-foreground hover:border-primary/50 hover:bg-primary/5 transition-all gap-4">
+          <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
+            <Trophy className="w-8 h-8" />
+          </div>
+          <span className="font-medium">Discover More Workouts</span>
+        </button>
+      </div>
+    </div>
+  );
+}

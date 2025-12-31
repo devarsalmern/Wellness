@@ -1,16 +1,137 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
+import type { Server } from "http";
 import { storage } from "./storage";
+import { api } from "@shared/routes";
+import { z } from "zod";
+import { setupAuth, registerAuthRoutes } from "./replit_integrations/auth";
+import { registerChatRoutes } from "./replit_integrations/chat";
+import { registerImageRoutes } from "./replit_integrations/image";
+import { isAuthenticated } from "./replit_integrations/auth";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  // === INTEGRATIONS ===
+  await setupAuth(app);
+  registerAuthRoutes(app);
+  registerChatRoutes(app);
+  registerImageRoutes(app);
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  // === APP ROUTES ===
+
+  // Profile
+  app.get(api.profile.get.path, isAuthenticated, async (req, res) => {
+    const userId = (req.user as any).claims.sub;
+    const profile = await storage.getProfile(userId);
+    if (!profile) return res.status(404).json({ message: "Profile not found" });
+    res.json(profile);
+  });
+
+  app.post(api.profile.create.path, isAuthenticated, async (req, res) => {
+    try {
+      const userId = (req.user as any).claims.sub;
+      const input = api.profile.create.input.parse(req.body);
+      const profile = await storage.createProfile({ ...input, userId });
+      res.status(201).json(profile);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.message });
+      }
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.put(api.profile.update.path, isAuthenticated, async (req, res) => {
+    try {
+      const userId = (req.user as any).claims.sub;
+      const input = api.profile.update.input.parse(req.body);
+      const profile = await storage.updateProfile(userId, input);
+      res.json(profile);
+    } catch (err) {
+      if (err instanceof z.ZodError) return res.status(400).json({ message: err.message });
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Meal Plans
+  app.get(api.mealPlans.list.path, isAuthenticated, async (req, res) => {
+    const userId = (req.user as any).claims.sub;
+    const plans = await storage.getMealPlans(userId);
+    res.json(plans);
+  });
+
+  app.post(api.mealPlans.generate.path, isAuthenticated, async (req, res) => {
+    // Mock AI generation for now - ideally this calls OpenAI via batch process
+    const userId = (req.user as any).claims.sub;
+    const { days } = req.body;
+    
+    // Create dummy plans
+    const plans = [];
+    for (let i = 0; i < days; i++) {
+      const plan = await storage.createMealPlan({
+        userId,
+        dayOfWeek: new Date().toLocaleDateString('en-US', { weekday: 'long' }),
+        meals: [
+          { type: 'breakfast', name: 'Oatmeal with Berries', calories: 350 },
+          { type: 'lunch', name: 'Grilled Chicken Salad', calories: 450 },
+          { type: 'dinner', name: 'Salmon and Quinoa', calories: 600 }
+        ],
+        generatedBy: 'ai'
+      });
+      plans.push(plan);
+    }
+    
+    res.status(201).json(plans);
+  });
+
+  // Workouts
+  app.get(api.workouts.list.path, isAuthenticated, async (req, res) => {
+    const userId = (req.user as any).claims.sub;
+    const workouts = await storage.getWorkouts(userId);
+    res.json(workouts);
+  });
+
+  app.post(api.workouts.create.path, isAuthenticated, async (req, res) => {
+    const userId = (req.user as any).claims.sub;
+    const input = api.workouts.create.input.parse(req.body);
+    const workout = await storage.createWorkout({ ...input, userId });
+    res.status(201).json(workout);
+  });
+
+  app.post(api.workouts.complete.path, isAuthenticated, async (req, res) => {
+    const workout = await storage.completeWorkout(Number(req.params.id));
+    if (!workout) return res.status(404).json({ message: "Workout not found" });
+    res.json(workout);
+  });
+
+  // Progress
+  app.get(api.progress.list.path, isAuthenticated, async (req, res) => {
+    const userId = (req.user as any).claims.sub;
+    const logs = await storage.getProgressLogs(userId);
+    res.json(logs);
+  });
+
+  app.post(api.progress.log.path, isAuthenticated, async (req, res) => {
+    const userId = (req.user as any).claims.sub;
+    const input = api.progress.log.input.parse(req.body);
+    const log = await storage.logProgress({ ...input, userId });
+    res.status(201).json(log);
+  });
+
+  // Daily Logs
+  app.get(api.dailyLogs.get.path, isAuthenticated, async (req, res) => {
+    const userId = (req.user as any).claims.sub;
+    const log = await storage.getDailyLog(userId, new Date());
+    res.json(log || { caloriesConsumed: 0, waterIntake: 0, steps: 0, sleepHours: 0 });
+  });
+
+  app.patch(api.dailyLogs.update.path, isAuthenticated, async (req, res) => {
+    const userId = (req.user as any).claims.sub;
+    const input = api.dailyLogs.update.input.parse(req.body);
+    const log = await storage.upsertDailyLog(userId, input);
+    res.json(log);
+  });
 
   return httpServer;
 }
