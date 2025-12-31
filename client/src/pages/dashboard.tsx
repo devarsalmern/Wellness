@@ -2,7 +2,7 @@ import { useProfile, useDailyLog, useUpdateDailyLog } from "@/hooks/use-health-d
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Plus, Flame, Droplets, Footprints, Moon } from "lucide-react";
+import { Plus, Flame, Droplets, Footprints, Moon, Dumbbell } from "lucide-react";
 import { format } from "date-fns";
 import { Skeleton } from "@/components/ui/skeleton";
 
