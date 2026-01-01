@@ -185,7 +185,7 @@ function ChatWindow({ conversationId }: { conversationId: number }) {
               </div>
             )}
             <div className={cn(
-              "p-4 rounded-2xl max-w-[80%] text-sm leading-relaxed shadow-sm",
+              "p-4 rounded-2xl max-w-[80%] text-sm leading-relaxed shadow-sm whitespace-pre-wrap",
               msg.role === "user" 
                 ? "bg-primary text-primary-foreground rounded-br-none" 
                 : "bg-white border rounded-tl-none"
@@ -204,7 +204,7 @@ function ChatWindow({ conversationId }: { conversationId: number }) {
              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary mt-1">
                 <Bot className="w-5 h-5" />
               </div>
-            <div className="bg-white border p-4 rounded-2xl rounded-tl-none max-w-[80%] text-sm leading-relaxed shadow-sm">
+            <div className="bg-white border p-4 rounded-2xl rounded-tl-none max-w-[80%] text-sm leading-relaxed shadow-sm whitespace-pre-wrap">
               {streamingContent}
               <span className="inline-block w-2 h-4 ml-1 bg-primary/50 animate-pulse align-middle" />
             </div>

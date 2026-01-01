@@ -87,7 +87,10 @@ export function registerChatRoutes(app: Express): void {
       // Stream response from OpenAI
       const stream = await openai.chat.completions.create({
         model: "gpt-5.1",
-        messages: chatMessages,
+        messages: [
+          { role: "system", content: "You are a professional health and fitness assistant. Provide helpful, expert-verified wellness guidance. Always include a disclaimer that you are not providing medical advice. Use clear formatting, bullet points, and an encouraging tone." },
+          ...chatMessages
+        ],
         stream: true,
         max_completion_tokens: 2048,
       });
