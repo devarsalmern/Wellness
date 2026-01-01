@@ -18,9 +18,9 @@ export function LayoutShell({ children }: LayoutShellProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20 md:pb-0 md:pl-64">
+    <div className="min-h-screen bg-background pb-20 md:pb-0 md:pl-64">
       {/* Sidebar for Desktop */}
-      <aside className="hidden md:flex flex-col w-64 fixed inset-y-0 left-0 border-r bg-white z-50">
+      <aside className="hidden md:flex flex-col w-64 fixed inset-y-0 left-0 border-r bg-card z-50">
         <div className="p-6">
           <h1 className="text-2xl font-display font-bold text-primary flex items-center gap-2">
             <span className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">🌿</span>
@@ -56,14 +56,14 @@ export function LayoutShell({ children }: LayoutShellProps) {
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t z-50 px-2 pb-safe">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-card border-t border-border z-50 px-2 pb-safe">
         <div className="flex justify-around items-center h-16">
           {navItems.map((item) => {
             const isActive = location === item.href;
             return (
               <Link key={item.href} href={item.href} className={cn(
                 "nav-item flex-1",
-                isActive && "text-primary font-semibold"
+                isActive ? "active" : ""
               )}>
                 <div className={cn(
                   "p-1.5 rounded-full transition-all duration-200 mb-0.5",

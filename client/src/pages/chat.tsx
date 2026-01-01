@@ -28,7 +28,7 @@ export default function ChatPage() {
   return (
     <div className="h-[calc(100vh-100px)] md:h-[calc(100vh-64px)] -m-4 md:-m-8 flex">
       {/* Sidebar List */}
-      <div className="w-80 border-r bg-white flex flex-col hidden md:flex">
+      <div className="w-80 border-r bg-card flex flex-col hidden md:flex">
         <div className="p-4 border-b">
           <Button onClick={handleNewChat} className="w-full bg-primary hover:bg-primary/90">
             <Plus className="w-4 h-4 mr-2" /> New Chat
@@ -55,12 +55,12 @@ export default function ChatPage() {
       </div>
 
       {/* Main Chat Area */}
-      <div className="flex-1 flex flex-col bg-gray-50/50">
+      <div className="flex-1 flex flex-col bg-background">
         {selectedId ? (
           <ChatWindow conversationId={selectedId} />
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-muted-foreground p-8 text-center">
-            <div className="bg-white p-6 rounded-full shadow-lg mb-4">
+            <div className="bg-card p-6 rounded-full shadow-lg mb-4">
               <Bot className="w-12 h-12 text-primary" />
             </div>
             <h3 className="text-xl font-bold text-foreground">AI Health Assistant</h3>
@@ -162,7 +162,7 @@ function ChatWindow({ conversationId }: { conversationId: number }) {
 
   return (
     <>
-      <div className="p-4 border-b bg-white flex items-center justify-between shadow-sm z-10">
+      <div className="p-4 border-b bg-card flex items-center justify-between shadow-sm z-10">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
             <Bot className="w-6 h-6" />
@@ -189,7 +189,7 @@ function ChatWindow({ conversationId }: { conversationId: number }) {
               "p-4 rounded-2xl max-w-[80%] text-sm leading-relaxed shadow-sm whitespace-pre-wrap",
               msg.role === "user" 
                 ? "bg-primary text-primary-foreground rounded-br-none" 
-                : "bg-white border rounded-tl-none"
+                : "bg-card border rounded-tl-none text-card-foreground"
             )}>
               {msg.content}
             </div>
@@ -205,7 +205,7 @@ function ChatWindow({ conversationId }: { conversationId: number }) {
              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary mt-1">
                 <Bot className="w-5 h-5" />
               </div>
-            <div className="bg-white border p-4 rounded-2xl rounded-tl-none max-w-[80%] text-sm leading-relaxed shadow-sm whitespace-pre-wrap">
+            <div className="bg-card border p-4 rounded-2xl rounded-tl-none max-w-[80%] text-sm leading-relaxed shadow-sm whitespace-pre-wrap text-card-foreground">
               {streamingContent}
               <span className="inline-block w-2 h-4 ml-1 bg-primary/50 animate-pulse align-middle" />
             </div>
@@ -213,13 +213,13 @@ function ChatWindow({ conversationId }: { conversationId: number }) {
         )}
       </div>
 
-      <div className="p-4 bg-white border-t">
+      <div className="p-4 bg-card border-t">
         <form onSubmit={handleSubmit} className="flex gap-2 max-w-3xl mx-auto">
           <Input 
             value={input} 
             onChange={(e) => setInput(e.target.value)} 
             placeholder="Ask for advice..." 
-            className="flex-1 rounded-full border-gray-300 focus:ring-primary h-12 px-6"
+            className="flex-1 rounded-full border-border bg-background focus:ring-primary h-12 px-6"
             disabled={isSending}
           />
           <Button 

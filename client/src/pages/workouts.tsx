@@ -32,8 +32,8 @@ export default function WorkoutsPage() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {workouts?.map((workout) => (
           <Card key={workout.id} className={cn(
-            "group relative overflow-hidden transition-all duration-300 hover:shadow-xl border-none shadow-md",
-            workout.isCompleted && "opacity-75 bg-gray-50"
+            "group relative overflow-hidden transition-all duration-300 hover:shadow-xl border-none shadow-md bg-card",
+            workout.isCompleted && "opacity-75 bg-muted"
           )}>
             {workout.isCompleted && (
               <div className="absolute top-4 right-4 z-10 bg-green-500 text-white p-1 rounded-full">
@@ -59,9 +59,9 @@ export default function WorkoutsPage() {
             <CardContent className="pt-6">
               <ul className="space-y-3">
                 {(workout.exercises as any[]).slice(0, 3).map((ex, idx) => (
-                  <li key={idx} className="flex justify-between items-center text-sm border-b pb-2 last:border-0">
+                  <li key={idx} className="flex justify-between items-center text-sm border-b pb-2 last:border-0 border-border">
                     <span className="font-medium text-foreground/80">{ex.name}</span>
-                    <span className="text-muted-foreground bg-gray-100 px-2 py-0.5 rounded text-xs">{ex.reps} reps</span>
+                    <span className="text-muted-foreground bg-muted px-2 py-0.5 rounded text-xs">{ex.reps}</span>
                   </li>
                 ))}
                 {(workout.exercises as any[]).length > 3 && (
@@ -89,8 +89,8 @@ export default function WorkoutsPage() {
         ))}
 
         {/* Create Custom Workout Button Placeholder */}
-        <button className="h-full min-h-[300px] border-2 border-dashed border-gray-200 rounded-2xl flex flex-col items-center justify-center text-muted-foreground hover:border-primary/50 hover:bg-primary/5 transition-all gap-4">
-          <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
+        <button className="h-full min-h-[300px] border-2 border-dashed border-border rounded-2xl flex flex-col items-center justify-center text-muted-foreground hover:border-primary/50 hover:bg-primary/5 transition-all gap-4">
+          <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center text-muted-foreground">
             <Trophy className="w-8 h-8" />
           </div>
           <span className="font-medium">Discover More Workouts</span>

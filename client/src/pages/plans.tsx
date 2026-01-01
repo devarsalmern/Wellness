@@ -68,7 +68,7 @@ export default function PlansPage() {
 
 function MealCard({ meal }: { meal: any }) {
   return (
-    <Card className="border-none shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
+    <Card className="border-none shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group bg-card">
       <div className="h-32 bg-secondary/30 relative flex items-center justify-center">
         {/* Unsplash image placeholder logic would go here, using a generic food icon for now */}
         <ChefHat className="w-12 h-12 text-secondary-foreground/40 group-hover:scale-110 transition-transform duration-500" />
@@ -82,9 +82,9 @@ function MealCard({ meal }: { meal: any }) {
       </CardHeader>
       <CardContent>
         <div className="flex gap-2 text-xs text-muted-foreground">
-          <div className="bg-gray-100 px-2 py-1 rounded">P: {meal.macros?.protein}g</div>
-          <div className="bg-gray-100 px-2 py-1 rounded">C: {meal.macros?.carbs}g</div>
-          <div className="bg-gray-100 px-2 py-1 rounded">F: {meal.macros?.fats}g</div>
+          <div className="bg-muted px-2 py-1 rounded">P: {meal.macros?.protein}g</div>
+          <div className="bg-muted px-2 py-1 rounded">C: {meal.macros?.carbs}g</div>
+          <div className="bg-muted px-2 py-1 rounded">F: {meal.macros?.fats}g</div>
         </div>
       </CardContent>
     </Card>
@@ -93,7 +93,7 @@ function MealCard({ meal }: { meal: any }) {
 
 function EmptyState({ onGenerate, isGenerating }: { onGenerate: () => void, isGenerating: boolean }) {
   return (
-    <div className="flex flex-col items-center justify-center py-20 bg-white rounded-3xl border border-dashed border-gray-200">
+    <div className="flex flex-col items-center justify-center py-20 bg-card rounded-3xl border border-dashed border-border">
       <div className="bg-green-50 p-6 rounded-full mb-6">
         <ChefHat className="w-12 h-12 text-green-600" />
       </div>
