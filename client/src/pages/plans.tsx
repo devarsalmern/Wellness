@@ -69,10 +69,10 @@ export default function PlansPage() {
 function MealCard({ meal }: { meal: any }) {
   return (
     <Card className="border-none shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group bg-card">
-      <div className="h-32 bg-secondary/30 relative flex items-center justify-center">
+      <div className="h-32 bg-muted relative flex items-center justify-center">
         {/* Unsplash image placeholder logic would go here, using a generic food icon for now */}
         <ChefHat className="w-12 h-12 text-secondary-foreground/40 group-hover:scale-110 transition-transform duration-500" />
-        <div className="absolute top-2 left-2 bg-white/90 backdrop-blur px-2 py-1 rounded-md text-xs font-bold uppercase tracking-wider text-muted-foreground">
+        <div className="absolute top-2 left-2 bg-background/90 backdrop-blur px-2 py-1 rounded-md text-xs font-bold uppercase tracking-wider text-muted-foreground">
           {meal.type}
         </div>
       </div>

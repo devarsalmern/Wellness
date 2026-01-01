@@ -15,10 +15,10 @@ export default function WorkoutsPage() {
 
   const difficultyColor = (diff: string) => {
     switch(diff.toLowerCase()) {
-      case 'beginner': return 'bg-green-100 text-green-700';
-      case 'intermediate': return 'bg-yellow-100 text-yellow-700';
-      case 'advanced': return 'bg-red-100 text-red-700';
-      default: return 'bg-gray-100 text-gray-700';
+      case 'beginner': return 'bg-primary/20 text-primary';
+      case 'intermediate': return 'bg-orange-500/20 text-orange-500';
+      case 'advanced': return 'bg-destructive/20 text-destructive';
+      default: return 'bg-muted text-muted-foreground';
     }
   };
 
@@ -41,16 +41,16 @@ export default function WorkoutsPage() {
               </div>
             )}
             
-            <div className="h-40 bg-gradient-to-br from-gray-800 to-gray-900 relative p-6 flex flex-col justify-end text-white">
+            <div className="h-40 bg-card border-b relative p-6 flex flex-col justify-end text-card-foreground">
                {/* Decorative background circle */}
-               <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-10 -mt-10" />
+               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-10 -mt-10" />
                
                <Badge className={cn("absolute top-4 left-4 border-none", difficultyColor(workout.difficulty))}>
                  {workout.difficulty}
                </Badge>
 
                <h3 className="text-xl font-bold relative z-10">{workout.title}</h3>
-               <div className="flex items-center gap-4 mt-2 text-white/80 text-sm">
+               <div className="flex items-center gap-4 mt-2 text-muted-foreground text-sm">
                  <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {workout.duration} min</span>
                  <span className="flex items-center gap-1"><Zap className="w-3 h-3" /> {workout.focusArea.replace('_', ' ')}</span>
                </div>

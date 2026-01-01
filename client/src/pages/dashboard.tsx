@@ -51,24 +51,24 @@ export default function Dashboard() {
       {/* Main Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Calorie Card */}
-        <Card className="border-none shadow-lg bg-gradient-to-br from-orange-50 to-white dark:from-orange-950 dark:to-background card-hover">
+        <Card className="border-none shadow-lg bg-card card-hover">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Calories</CardTitle>
             <Flame className="w-4 h-4 text-orange-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-display text-orange-600 dark:text-orange-400">
+            <div className="text-2xl font-bold font-display text-foreground">
               {dailyLog?.caloriesConsumed || 0}
               <span className="text-sm font-normal text-muted-foreground ml-1">
                 / {profile?.dailyCalories || 2000}
               </span>
             </div>
-            <Progress value={caloriesPercent} className="h-2 mt-3 bg-orange-100 dark:bg-orange-900" indicatorClassName="bg-orange-500" />
+            <Progress value={caloriesPercent} className="h-2 mt-3 bg-muted" indicatorClassName="bg-orange-500" />
             <Button 
               variant="ghost" 
               size="sm" 
               onClick={handleAddCalories}
-              className="mt-4 w-full text-orange-600 dark:text-orange-400 hover:text-orange-700 hover:bg-orange-100 dark:hover:bg-orange-900/50 rounded-xl"
+              className="mt-4 w-full text-foreground hover:bg-muted rounded-xl"
             >
               <Plus className="w-4 h-4 mr-2" /> Add Meal
             </Button>
@@ -76,24 +76,24 @@ export default function Dashboard() {
         </Card>
 
         {/* Water Card */}
-        <Card className="border-none shadow-lg bg-gradient-to-br from-blue-50 to-white dark:from-blue-950 dark:to-background card-hover">
+        <Card className="border-none shadow-lg bg-card card-hover">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Hydration</CardTitle>
             <Droplets className="w-4 h-4 text-blue-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-display text-blue-600 dark:text-blue-400">
+            <div className="text-2xl font-bold font-display text-foreground">
               {dailyLog?.waterIntake || 0}
               <span className="text-sm font-normal text-muted-foreground ml-1">
                 / 2500 ml
               </span>
             </div>
-            <Progress value={waterPercent} className="h-2 mt-3 bg-blue-100 dark:bg-blue-900" indicatorClassName="bg-blue-500" />
+            <Progress value={waterPercent} className="h-2 mt-3 bg-muted" indicatorClassName="bg-blue-500" />
             <Button 
               variant="ghost" 
               size="sm" 
               onClick={handleAddWater}
-              className="mt-4 w-full text-blue-600 dark:text-blue-400 hover:text-blue-700 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-xl"
+              className="mt-4 w-full text-foreground hover:bg-muted rounded-xl"
             >
               <Plus className="w-4 h-4 mr-2" /> Add Water
             </Button>
@@ -101,13 +101,13 @@ export default function Dashboard() {
         </Card>
 
         {/* Steps Card */}
-        <Card className="border-none shadow-lg bg-gradient-to-br from-green-50 to-white dark:from-green-950 dark:to-background card-hover">
+        <Card className="border-none shadow-lg bg-card card-hover">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Steps</CardTitle>
             <Footprints className="w-4 h-4 text-green-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-display text-green-600 dark:text-green-400">
+            <div className="text-2xl font-bold font-display text-foreground">
               {dailyLog?.steps || 0}
               <span className="text-sm font-normal text-muted-foreground ml-1">
                 / 10,000
@@ -115,7 +115,7 @@ export default function Dashboard() {
             </div>
             <Progress 
               value={Math.min(100, (dailyLog?.steps || 0) / 10000 * 100)} 
-              className="h-2 mt-3 bg-green-100 dark:bg-green-900" 
+              className="h-2 mt-3 bg-muted" 
               indicatorClassName="bg-green-500" 
             />
             <Button 
@@ -125,7 +125,7 @@ export default function Dashboard() {
                 const steps = Number(prompt("Add steps:", "1000"));
                 if (steps > 0) updateLog({ steps: (dailyLog?.steps || 0) + steps });
               }}
-              className="mt-4 w-full text-green-600 dark:text-green-400 hover:text-green-700 hover:bg-green-100 dark:hover:bg-green-900/50 rounded-xl"
+              className="mt-4 w-full text-foreground hover:bg-muted rounded-xl"
             >
               <Plus className="w-4 h-4 mr-2" /> Log Steps
             </Button>
@@ -133,13 +133,13 @@ export default function Dashboard() {
         </Card>
 
         {/* Sleep Card */}
-        <Card className="border-none shadow-lg bg-gradient-to-br from-indigo-50 to-white dark:from-indigo-950 dark:to-background card-hover">
+        <Card className="border-none shadow-lg bg-card card-hover">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Sleep</CardTitle>
             <Moon className="w-4 h-4 text-indigo-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-display text-indigo-600 dark:text-indigo-400">
+            <div className="text-2xl font-bold font-display text-foreground">
               {dailyLog?.sleepHours || 0}
               <span className="text-sm font-normal text-muted-foreground ml-1">
                 / 8 hrs
@@ -147,7 +147,7 @@ export default function Dashboard() {
             </div>
             <Progress 
               value={Math.min(100, (dailyLog?.sleepHours || 0) / 8 * 100)} 
-              className="h-2 mt-3 bg-indigo-100 dark:bg-indigo-900" 
+              className="h-2 mt-3 bg-muted" 
               indicatorClassName="bg-indigo-500" 
             />
              <Button 
@@ -157,7 +157,7 @@ export default function Dashboard() {
                 const hrs = Number(prompt("Hours slept:", "7"));
                 if (hrs > 0) updateLog({ sleepHours: hrs });
               }}
-              className="mt-4 w-full text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-xl"
+              className="mt-4 w-full text-foreground hover:bg-muted rounded-xl"
             >
               <Plus className="w-4 h-4 mr-2" /> Log Sleep
             </Button>
