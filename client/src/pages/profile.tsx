@@ -29,7 +29,7 @@ export default function ProfilePage() {
       <Card className="border-none shadow-lg overflow-hidden bg-gradient-to-r from-primary to-green-600 text-white">
         <CardContent className="p-8 flex flex-col md:flex-row items-center gap-6">
           <Avatar className="w-24 h-24 border-4 border-white/20 shadow-xl">
-            <AvatarImage src={user?.profileImageUrl} />
+            <AvatarImage src={user?.profileImageUrl || undefined} />
             <AvatarFallback className="text-2xl font-display text-primary bg-white">
               {user?.firstName?.[0]}{user?.lastName?.[0]}
             </AvatarFallback>
@@ -131,13 +131,15 @@ export default function ProfilePage() {
 }
 
 function LogWeightDialog({ currentWeight }: { currentWeight: number }) {
+  const { data: profile } = useProfile();
   const [weight, setWeight] = useState(currentWeight);
   const [isOpen, setIsOpen] = useState(false);
   const { mutate: logProgress, isPending } = useLogProgress();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    logProgress({ weight: Number(weight), mood: "neutral" }, {
+    if (!profile?.userId) return;
+    logProgress({ userId: profile.userId, weight: Number(weight), mood: "neutral" }, {
       onSuccess: () => setIsOpen(false)
     });
   };

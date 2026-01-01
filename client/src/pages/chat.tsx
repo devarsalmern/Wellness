@@ -85,6 +85,7 @@ function ChatWindow({ conversationId }: { conversationId: number }) {
   useEffect(() => {
     if (conversation?.messages) {
       setMessages(conversation.messages);
+      // If there are messages but they weren't showing, this sync will fix it
     }
   }, [conversation]);
 
