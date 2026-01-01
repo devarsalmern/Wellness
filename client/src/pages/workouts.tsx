@@ -57,19 +57,22 @@ export default function WorkoutsPage() {
             </div>
 
             <CardContent className="pt-6">
-              <ul className="space-y-3">
-                {(workout.exercises as any[]).slice(0, 3).map((ex, idx) => (
-                  <li key={idx} className="flex justify-between items-center text-sm border-b pb-2 last:border-0 border-border">
-                    <span className="font-medium text-foreground/80">{ex.name}</span>
-                    <span className="text-muted-foreground bg-muted px-2 py-0.5 rounded text-xs">{ex.reps}</span>
-                  </li>
+              <div className="space-y-4">
+                {(workout.exercises as any[]).map((ex, idx) => (
+                  <div key={idx} className="flex flex-col gap-2 border-b border-border pb-4 last:border-0">
+                    <div className="flex justify-between items-center">
+                      <span className="font-bold text-foreground">{ex.name}</span>
+                      <span className="text-primary font-bold bg-primary/10 px-2 py-0.5 rounded-full text-xs">{ex.reps}</span>
+                    </div>
+                    {ex.animationUrl && (
+                      <div className="aspect-video w-full rounded-lg bg-muted overflow-hidden">
+                        <img src={ex.animationUrl} alt={ex.name} className="w-full h-full object-cover" />
+                      </div>
+                    )}
+                    <p className="text-xs text-muted-foreground leading-snug">{ex.instructions}</p>
+                  </div>
                 ))}
-                {(workout.exercises as any[]).length > 3 && (
-                  <li className="text-xs text-center text-muted-foreground pt-1">
-                    + {(workout.exercises as any[]).length - 3} more exercises
-                  </li>
-                )}
-              </ul>
+              </div>
             </CardContent>
 
             <CardFooter>

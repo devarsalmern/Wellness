@@ -80,9 +80,36 @@ export async function registerRoutes(
         userId,
         dayOfWeek: dayName,
         meals: [
-          { type: 'breakfast', name: 'Healthy Morning Bowl', calories: 350, macros: { protein: 20, carbs: 45, fats: 10 } },
-          { type: 'lunch', name: 'Nutrient-Dense Salad', calories: 450, macros: { protein: 30, carbs: 20, fats: 25 } },
-          { type: 'dinner', name: 'Balanced Protein Plate', calories: 600, macros: { protein: 40, carbs: 50, fats: 15 } }
+          { 
+            type: 'breakfast', 
+            name: 'Healthy Morning Bowl', 
+            calories: 350, 
+            protein: 20,
+            carbs: 45,
+            fat: 10,
+            description: 'A nutritious mix of oats, fresh berries, and almond butter.',
+            ingredients: ['Oats', 'Blueberries', 'Almonds', 'Honey']
+          },
+          { 
+            type: 'lunch', 
+            name: 'Nutrient-Dense Salad', 
+            calories: 450, 
+            protein: 30,
+            carbs: 20,
+            fat: 25,
+            description: 'Fresh kale and quinoa salad with grilled chicken and lemon vinaigrette.',
+            ingredients: ['Kale', 'Quinoa', 'Chicken', 'Olive Oil', 'Lemon']
+          },
+          { 
+            type: 'dinner', 
+            name: 'Balanced Protein Plate', 
+            calories: 600, 
+            protein: 40,
+            carbs: 50,
+            fat: 15,
+            description: 'Grilled salmon served with steamed asparagus and roasted sweet potatoes.',
+            ingredients: ['Salmon', 'Asparagus', 'Sweet Potato', 'Herbs']
+          }
         ],
         generatedBy: 'ai'
       });

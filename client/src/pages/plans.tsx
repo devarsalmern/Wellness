@@ -78,13 +78,37 @@ function MealCard({ meal }: { meal: any }) {
       </div>
       <CardHeader className="pb-2">
         <CardTitle className="text-lg font-bold">{meal.name}</CardTitle>
-        <CardDescription>{meal.calories} kcal</CardDescription>
+        <CardDescription className="text-sm line-clamp-2">{meal.description}</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="flex gap-2 text-xs text-muted-foreground">
-          <div className="bg-muted px-2 py-1 rounded">P: {meal.macros?.protein}g</div>
-          <div className="bg-muted px-2 py-1 rounded">C: {meal.macros?.carbs}g</div>
-          <div className="bg-muted px-2 py-1 rounded">F: {meal.macros?.fats}g</div>
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center justify-between text-sm">
+            <span className="font-semibold text-foreground">{meal.calories} kcal</span>
+          </div>
+          <div className="grid grid-cols-3 gap-2 text-[10px] uppercase tracking-wider font-bold">
+            <div className="flex flex-col items-center bg-muted/50 p-2 rounded-lg">
+              <span className="text-muted-foreground mb-1">Protein</span>
+              <span className="text-primary">{meal.protein}g</span>
+            </div>
+            <div className="flex flex-col items-center bg-muted/50 p-2 rounded-lg">
+              <span className="text-muted-foreground mb-1">Carbs</span>
+              <span className="text-blue-500">{meal.carbs}g</span>
+            </div>
+            <div className="flex flex-col items-center bg-muted/50 p-2 rounded-lg">
+              <span className="text-muted-foreground mb-1">Fat</span>
+              <span className="text-orange-500">{meal.fat}g</span>
+            </div>
+          </div>
+          {meal.ingredients && (
+            <div className="text-[11px] text-muted-foreground">
+              <p className="font-semibold mb-1 uppercase tracking-tighter">Key Ingredients:</p>
+              <div className="flex flex-wrap gap-1">
+                {meal.ingredients.map((ing: string, i: number) => (
+                  <span key={i} className="bg-secondary/20 px-1.5 py-0.5 rounded-md">{ing}</span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </CardContent>
     </Card>

@@ -76,9 +76,24 @@ export class DatabaseStorage implements IStorage {
           focusArea: "Full_Body",
           isCompleted: false,
           exercises: [
-            { name: "Jumping Jacks", reps: "30 secs", instructions: "Standard jumping jacks" },
-            { name: "Bodyweight Squats", reps: "15 reps", instructions: "Keep back straight" },
-            { name: "Push Ups", reps: "10 reps", instructions: "On knees if needed" }
+            { 
+              name: "Jumping Jacks", 
+              reps: "30 secs", 
+              instructions: "Stand with feet together, jump while spreading arms and legs, then return.",
+              animationUrl: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJqZ3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKMGpx4S7hX5oYw/giphy.gif"
+            },
+            { 
+              name: "Bodyweight Squats", 
+              reps: "15 reps", 
+              instructions: "Lower your hips as if sitting in a chair, keep your back straight.",
+              animationUrl: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJqZ3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKMGpx4S7hX5oYw/giphy.gif"
+            },
+            { 
+              name: "Push Ups", 
+              reps: "10 reps", 
+              instructions: "Keep your core tight and lower your chest toward the floor.",
+              animationUrl: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJqZ3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKMGpx4S7hX5oYw/giphy.gif"
+            }
           ],
           scheduledDate: new Date()
         },
