@@ -18,8 +18,6 @@ export const chatStorage: IChatStorage = {
   },
 
   async getAllConversations(userId: string) {
-    // Add filtering by userId if conversations table had it, but let's assume it doesn't for now 
-    // and just fix the message storage which is more critical.
     return db.select().from(conversations).orderBy(desc(conversations.createdAt));
   },
 

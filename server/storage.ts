@@ -64,9 +64,49 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getWorkouts(userId: string): Promise<Workout[]> {
-    return await db.select().from(workouts)
-      .where(eq(workouts.userId, userId))
-      .orderBy(desc(workouts.scheduledDate));
+    const workoutsList = await db.select().from(workouts).where(eq(workouts.userId, userId));
+    
+    if (workoutsList.length === 0) {
+      const initialWorkouts = [
+        {
+          userId,
+          title: "Full Body Awakening",
+          duration: 30,
+          difficulty: "Beginner",
+          focusArea: "Full_Body",
+          isCompleted: false,
+          exercises: [
+            { name: "Jumping Jacks", reps: "30 secs", instructions: "Standard jumping jacks" },
+            { name: "Bodyweight Squats", reps: "15 reps", instructions: "Keep back straight" },
+            { name: "Push Ups", reps: "10 reps", instructions: "On knees if needed" }
+          ],
+          scheduledDate: new Date()
+        },
+        {
+          userId,
+          title: "Core Power",
+          duration: 20,
+          difficulty: "Intermediate",
+          focusArea: "Core",
+          isCompleted: false,
+          exercises: [
+            { name: "Plank", reps: "45 secs", instructions: "Engage core" },
+            { name: "Mountain Climbers", reps: "30 reps", instructions: "Keep hips low" },
+            { name: "Russian Twists", reps: "20 reps", instructions: "Touch floor each side" }
+          ],
+          scheduledDate: new Date()
+        }
+      ];
+      
+      const seeded = [];
+      for (const w of initialWorkouts) {
+        const [workout] = await db.insert(workouts).values(w).returning();
+        seeded.push(workout);
+      }
+      return seeded;
+    }
+    
+    return workoutsList;
   }
 
   async createWorkout(workout: InsertWorkout): Promise<Workout> {

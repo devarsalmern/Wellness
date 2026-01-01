@@ -1,4 +1,4 @@
-import { useProfile, useProgressLogs, useLogProgress } from "@/hooks/use-health-data";
+import { useProfile, useProgressLogs, useLogProgress, useUpdateProfile } from "@/hooks/use-health-data";
 import { useAuth } from "@/hooks/use-auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -114,7 +114,7 @@ export default function ProfilePage() {
         </Card>
         
         {/* Settings Placeholder */}
-        <Card className="shadow-md border-none bg-gray-50/50 border-dashed border-2 border-gray-200">
+        <Card className="shadow-md border-none bg-gray-50/50 dark:bg-card/50 border-dashed border-2 border-gray-200 dark:border-border">
            <CardHeader>
              <CardTitle className="flex items-center gap-2 text-muted-foreground">
                <Settings className="w-5 h-5" />
@@ -122,7 +122,7 @@ export default function ProfilePage() {
              </CardTitle>
            </CardHeader>
            <CardContent className="flex items-center justify-center h-40">
-              <Button variant="outline">Edit Profile Settings</Button>
+              <EditProfileDialog profile={profile} />
            </CardContent>
         </Card>
       </div>
@@ -145,9 +145,9 @@ function LogWeightDialog({ currentWeight }: { currentWeight: number }) {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button size="sm" variant="outline">Log Weight</Button>
+        <Button size="sm" variant="outline" className="hover-elevate">Log Weight</Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="rounded-xl">
         <DialogHeader>
           <DialogTitle>Log Today's Weight</DialogTitle>
         </DialogHeader>
@@ -159,10 +159,10 @@ function LogWeightDialog({ currentWeight }: { currentWeight: number }) {
                step="0.1" 
                value={weight} 
                onChange={(e) => setWeight(Number(e.target.value))}
-               className="text-lg"
+               className="text-lg rounded-lg"
              />
           </div>
-          <Button type="submit" disabled={isPending} className="w-full">
+          <Button type="submit" disabled={isPending} className="w-full rounded-lg">
             {isPending ? <Loader2 className="animate-spin" /> : "Save Log"}
           </Button>
         </form>
@@ -170,3 +170,72 @@ function LogWeightDialog({ currentWeight }: { currentWeight: number }) {
     </Dialog>
   );
 }
+
+function EditProfileDialog({ profile }: { profile: any }) {
+  const [formData, setFormData] = useState({
+    age: profile?.age || "",
+    height: profile?.height || "",
+    targetWeight: profile?.targetWeight || "",
+    activityLevel: profile?.activityLevel || "sedentary",
+    goal: profile?.goal || "maintain"
+  });
+  const [isOpen, setIsOpen] = useState(false);
+  const { mutate: updateProfile, isPending } = useUpdateProfile();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    updateProfile({
+      ...formData,
+      age: Number(formData.age),
+      height: Number(formData.height),
+      targetWeight: Number(formData.targetWeight)
+    }, {
+      onSuccess: () => setIsOpen(false)
+    });
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline" className="w-full hover-elevate">Edit Profile Settings</Button>
+      </DialogTrigger>
+      <DialogContent className="rounded-xl max-w-md">
+        <DialogHeader>
+          <DialogTitle>Edit Profile</DialogTitle>
+        </DialogHeader>
+        <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label>Age</Label>
+              <Input type="number" value={formData.age} onChange={e => setFormData({...formData, age: e.target.value})} className="rounded-lg" />
+            </div>
+            <div className="space-y-2">
+              <Label>Height (cm)</Label>
+              <Input type="number" value={formData.height} onChange={e => setFormData({...formData, height: e.target.value})} className="rounded-lg" />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label>Target Weight (kg)</Label>
+            <Input type="number" value={formData.targetWeight} onChange={e => setFormData({...formData, targetWeight: e.target.value})} className="rounded-lg" />
+          </div>
+          <div className="space-y-2">
+            <Label>Goal</Label>
+            <select 
+              value={formData.goal} 
+              onChange={e => setFormData({...formData, goal: e.target.value})}
+              className="w-full h-10 px-3 rounded-lg border bg-background"
+            >
+              <option value="lose_weight">Lose Weight</option>
+              <option value="maintain">Maintain</option>
+              <option value="gain_weight">Gain Weight</option>
+            </select>
+          </div>
+          <Button type="submit" disabled={isPending} className="w-full rounded-lg mt-4">
+            {isPending ? <Loader2 className="animate-spin" /> : "Save Changes"}
+          </Button>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+

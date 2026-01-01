@@ -37,10 +37,10 @@ export default function PlansPage() {
       ) : (
         <Tabs defaultValue={plans[0]?.dayOfWeek} className="w-full">
           <TabsList className="w-full justify-start overflow-x-auto h-auto p-1 bg-transparent gap-2 mb-6">
-            {plans.map((plan) => (
+            {plans.map((plan, idx) => (
               <TabsTrigger 
                 key={plan.id} 
-                value={plan.dayOfWeek}
+                value={plan.dayOfWeek + idx}
                 className="data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md px-6 py-3 rounded-xl border bg-white"
               >
                 <div className="flex flex-col items-center">
@@ -51,11 +51,11 @@ export default function PlansPage() {
             ))}
           </TabsList>
           
-          {plans.map((plan) => (
-            <TabsContent key={plan.id} value={plan.dayOfWeek} className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+          {plans.map((plan, idx) => (
+            <TabsContent key={plan.id} value={plan.dayOfWeek + idx} className="animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="grid gap-6 md:grid-cols-3">
-                {(plan.meals as any[]).map((meal, idx) => (
-                  <MealCard key={idx} meal={meal} />
+                {(plan.meals as any[]).map((meal, mealIdx) => (
+                  <MealCard key={mealIdx} meal={meal} />
                 ))}
               </div>
             </TabsContent>

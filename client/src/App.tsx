@@ -5,8 +5,40 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/use-auth";
 import { LayoutShell } from "@/components/layout-shell";
-import { Loader2 } from "lucide-react";
+import { Loader2, Sun, Moon } from "lucide-react";
 import NotFound from "@/pages/not-found";
+import { useState, useEffect } from "react";
+
+// Theme Provider Component
+function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    return (localStorage.getItem("theme") as "light" | "dark") || "light";
+  });
+
+  useEffect(() => {
+    const root = window.document.documentElement;
+    root.classList.remove("light", "dark");
+    root.classList.add(theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme(prev => prev === "light" ? "dark" : "light");
+
+  return (
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
+      <div className="fixed top-4 right-20 z-50">
+        <button
+          onClick={() => setTheme(prev => prev === "light" ? "dark" : "light")}
+          className="p-2 rounded-full bg-secondary text-secondary-foreground hover-elevate shadow-sm"
+          data-testid="button-theme-toggle"
+        >
+          {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+        </button>
+      </div>
+      {children}
+    </div>
+  );
+}
 
 // Pages
 import LandingPage from "@/pages/landing";
@@ -73,10 +105,12 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <ThemeProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

@@ -68,14 +68,21 @@ export async function registerRoutes(
     
     // Create dummy plans
     const plans = [];
-    for (let i = 0; i < days; i++) {
+    const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const today = new Date();
+
+    for (let i = 0; i < (days || 7); i++) {
+      const currentDay = new Date(today);
+      currentDay.setDate(today.getDate() + i);
+      const dayName = daysOfWeek[currentDay.getDay()];
+
       const plan = await storage.createMealPlan({
         userId,
-        dayOfWeek: new Date().toLocaleDateString('en-US', { weekday: 'long' }),
+        dayOfWeek: dayName,
         meals: [
-          { type: 'breakfast', name: 'Oatmeal with Berries', calories: 350 },
-          { type: 'lunch', name: 'Grilled Chicken Salad', calories: 450 },
-          { type: 'dinner', name: 'Salmon and Quinoa', calories: 600 }
+          { type: 'breakfast', name: 'Healthy Morning Bowl', calories: 350, macros: { protein: 20, carbs: 45, fats: 10 } },
+          { type: 'lunch', name: 'Nutrient-Dense Salad', calories: 450, macros: { protein: 30, carbs: 20, fats: 25 } },
+          { type: 'dinner', name: 'Balanced Protein Plate', calories: 600, macros: { protein: 40, carbs: 50, fats: 15 } }
         ],
         generatedBy: 'ai'
       });
